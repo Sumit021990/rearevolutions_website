@@ -1,0 +1,45 @@
+ERA REVOLUTIONS WEBSITE: HOW TO PUT IT ONLINE (Firebase Hosting, free)
+
+This website goes into your EXISTING control center project (era-revolutions-control-centre)
+as a SECOND site, called erarevolutions-web. Your control center stays on the default site and
+is not touched: firebase.json in this folder names the site "erarevolutions-web", so a deploy
+from this folder can only change that site.
+
+Never run "firebase init" inside this folder (it can rewrite firebase.json).
+Never copy this firebase.json into your control center code folder.
+
+ONE-TIME SETUP
+1. Install Node.js (LTS) from nodejs.org. Then in Command Prompt (Windows) or Terminal (Mac):
+     npm install -g firebase-tools
+     firebase login
+2. Check your project ID: console.firebase.google.com > your control center project >
+   gear icon > Project settings > "Project ID". Below it is assumed to be
+   era-revolutions-control-centre. If yours is different, use yours in every command.
+3. Create the second site (once):
+     firebase hosting:sites:create erarevolutions-web --project era-revolutions-control-centre
+   If the name is taken, pick another (e.g. erarevolutions-site) and change "site" in
+   firebase.json to the same name.
+
+EVERY TIME YOU PUBLISH
+4. Unzip this folder, open Command Prompt inside it (the folder that has index.html), then
+   test on a temporary link first:
+     firebase hosting:channel:deploy preview --project era-revolutions-control-centre
+   Open the link it prints and check the pages.
+5. If it looks right, publish:
+     firebase deploy --only hosting:erarevolutions-web --project era-revolutions-control-centre
+   It is now live at https://erarevolutions-web.web.app
+   To undo: Firebase console > Hosting > erarevolutions-web > Release history > Rollback.
+
+CONNECT erarevolutions.info (once)
+6. Firebase console > Hosting > erarevolutions-web > Add custom domain > erarevolutions.info.
+   Then add www.erarevolutions.info and choose "Redirect to erarevolutions.info".
+7. GoDaddy > My Products > erarevolutions.info > DNS:
+   - Turn off Forwarding if it is on (Domain > Forwarding).
+   - Delete the A record for "@" that says Parked, and the CNAME "www" if there is one.
+   - Add exactly the records Firebase shows (usually an A record and a TXT record for "@",
+     and an A record for "www").
+   - Do NOT delete MX records or other TXT records if you use email on this domain.
+8. Wait until Firebase shows "Connected" (minutes to a few hours). SSL is automatic.
+
+The "Control center login" button on this site opens https://control.erarevolutions.info.
+Connect that address to your control center first (see the guide in chat).

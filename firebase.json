@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "erarevolutions-web",
+    "public": ".",
+    "ignore": ["firebase.json", ".firebaserc", "DEPLOY.txt", "**/.*"],
+    "cleanUrls": true,
+    "headers": [
+      { "source": "**/*.@(jpg|png|svg|ico)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    ]
+  }
+}
